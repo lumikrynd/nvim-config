@@ -37,7 +37,8 @@ local opts = {
     ['<C-b>'] = { 'scroll_documentation_up', 'fallback' },
     ['<C-f>'] = { 'scroll_documentation_down', 'fallback' },
 
-    ['<C-h>'] = { 'show_signature', 'hide_signature', 'fallback' },
+    ['<C-h>'] = { 'snippet_backward', 'show_signature', 'hide_signature', 'fallback' },
+    ['<C-l>'] = { 'snippet_forward', 'fallback' },
   },
 
   appearance = {
