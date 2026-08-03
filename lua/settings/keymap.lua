@@ -40,10 +40,10 @@ vim.keymap.set("n", "<c-¨>", "<c-]>")
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
 -- tmux integration
-vim.keymap.set({"", "t"}, "<A-h>", "<Plug>tmux-left")
-vim.keymap.set({"", "t"}, "<A-j>", "<Plug>tmux-down")
-vim.keymap.set({"", "t"}, "<A-k>", "<Plug>tmux-up")
-vim.keymap.set({"", "t"}, "<A-l>", "<Plug>tmux-right")
+vim.keymap.set({"", "t"}, "<C-h>", "<C-w>h")
+vim.keymap.set({"", "t"}, "<C-j>", "<C-w>j")
+vim.keymap.set({"", "t"}, "<C-k>", "<C-w>k")
+vim.keymap.set({"", "t"}, "<C-l>", "<C-w>l")
 
 -- Splits
 vim.keymap.set("n", "<C-w>%", "<C-w>v")
@@ -61,13 +61,14 @@ vim.keymap.set("", "<leader>s", "<Plug>flash")
 vim.keymap.set("o", "<leader>S", "<Plug>flash-remote")
 
 -- lsp fun
+vim.keymap.set('n', 'L', vim.diagnostic.open_float, opts)
+
 vim.api.nvim_create_autocmd('LspAttach', {
   desc = 'LSP actions',
   callback = function(event)
     local opts = {buffer = event.buf}
 
     vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)
-    vim.keymap.set('n', 'L', vim.diagnostic.open_float, opts)
     vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
     vim.keymap.set('n', 'gD', '<Plug>telescope-lsp_definition')
     --vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, opts)
