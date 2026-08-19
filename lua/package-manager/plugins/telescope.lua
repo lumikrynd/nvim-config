@@ -57,12 +57,19 @@ local function get_opts()
           ["<c-x>"] = false,
           ["L"] = false,
           ["H"] = false,
+          ["<C-V>"] = false,
+          ["<C-B>"] = false,
+
           ["<C-q>"] = actions.smart_send_to_qflist + actions.open_qflist,
           ["<C-k>"] = actions.preview_scrolling_up,
           ["<C-j>"] = actions.preview_scrolling_down,
           ["<C-h>"] = actions.preview_scrolling_left,
           ["<C-l>"] = actions.preview_scrolling_right,
-          ["<C-b>"] = actions.select_horizontal,
+
+          ["%"] = actions.select_vertical,
+          ['"'] = actions.select_horizontal,
+          ["c"] = actions.select_tab,
+          ["<C-t>"] = actions.select_tab,
         },
       },
       file_ignore_patterns = {
@@ -105,6 +112,5 @@ vim.keymap.set("n", "<Plug>telescope-lsp_type_def", builtin.lsp_type_definitions
 vim.keymap.set("n", "<Plug>telescope-lsp_implementations", builtin.lsp_implementations, {})
 vim.keymap.set("n", "<Plug>telescope-lsp_incoming", builtin.lsp_incoming_calls, {})
 vim.keymap.set("n", "<Plug>telescope-lsp_outgoing", builtin.lsp_outgoing_calls, {})
-vim.keymap.set("n", "<Plug>telescope-lsp_definitions", builtin.lsp_definitions, {})
 vim.keymap.set("n", "<Plug>telescope-lsp_symbols", builtin.lsp_document_symbols, {})
 vim.keymap.set("n", "<Plug>telescope-lsp_ws_symbols", builtin.lsp_workspace_symbols, {})
