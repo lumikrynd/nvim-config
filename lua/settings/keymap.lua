@@ -18,7 +18,7 @@ vim.keymap.set("n", "<C-S-l>", "gt")
 
 vim.keymap.set("n", "*", "<Plug>custom-search-normal")
 vim.keymap.set("v", "*", "<Plug>custom-search-visual")
-vim.keymap.set({"n", "v"}, "#", "")
+vim.keymap.set({ "n", "v" }, "#", "")
 
 -- keep the default register after paste
 vim.keymap.set("x", "<leader>d", "\"_d")
@@ -26,7 +26,7 @@ vim.keymap.set("", "<leader>p", "\"_dP")
 
 -- some yank preferences
 vim.keymap.set("n", "Y", "y$")
-vim.keymap.set({"n", "v"}, "<leader>y", '"+y')
+vim.keymap.set({ "n", "v" }, "<leader>y", '"+y')
 vim.keymap.set("n", "<leader>Y", '"+Y', { remap = true })
 
 -- Easier goto mark
@@ -40,10 +40,10 @@ vim.keymap.set("n", "<c-¨>", "<c-]>")
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
 -- tmux integration
-vim.keymap.set({"", "t"}, "<C-h>", "<C-w>h")
-vim.keymap.set({"", "t"}, "<C-j>", "<C-w>j")
-vim.keymap.set({"", "t"}, "<C-k>", "<C-w>k")
-vim.keymap.set({"", "t"}, "<C-l>", "<C-w>l")
+vim.keymap.set({ "", "t" }, "<C-h>", "<C-w>h")
+vim.keymap.set({ "", "t" }, "<C-j>", "<C-w>j")
+vim.keymap.set({ "", "t" }, "<C-k>", "<C-w>k")
+vim.keymap.set({ "", "t" }, "<C-l>", "<C-w>l")
 
 -- Splits
 vim.keymap.set("n", "<C-w>%", "<C-w>v")
@@ -66,7 +66,7 @@ vim.keymap.set('n', 'L', vim.diagnostic.open_float, opts)
 vim.api.nvim_create_autocmd('LspAttach', {
   desc = 'LSP actions',
   callback = function(event)
-    local opts = {buffer = event.buf}
+    local opts = { buffer = event.buf }
 
     vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)
     vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
@@ -77,7 +77,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
     vim.keymap.set('n', 'go', '<Plug>telescope-lsp_type_def')
     vim.keymap.set('n', 'gs', vim.lsp.buf.signature_help, opts)
     vim.keymap.set('n', '<F2>', vim.lsp.buf.rename, opts)
-    vim.keymap.set({'n', 'x'}, '<F3>', function() vim.lsp.buf.format{async = true} end, opts)
+    vim.keymap.set({ 'n', 'x' }, '<F3>', function() vim.lsp.buf.format { async = true } end, opts)
     vim.keymap.set('n', '<F4>', vim.lsp.buf.code_action, opts)
     vim.keymap.set("i", "<C-Space>", vim.lsp.completion.get, opts)
     vim.keymap.set("i", "<C-.>", vim.lsp.completion.get, opts)
@@ -90,10 +90,10 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
     local error = vim.diagnostic.severity.ERROR
     local warning = vim.diagnostic.severity.WARN
-    vim.keymap.set("n", "]g", function() vim.diagnostic.jump{count=1, float=true, severity=warning} end)
-    vim.keymap.set("n", "[g", function() vim.diagnostic.jump{count=-1, float=true, severity=warning} end)
-    vim.keymap.set("n", "]e", function() vim.diagnostic.jump{count=1, float=true, severity=error} end)
-    vim.keymap.set("n", "[e", function() vim.diagnostic.jump{count=-1, float=true, severity=error} end)
+    vim.keymap.set("n", "]g", function() vim.diagnostic.jump { count = 1, float = true, severity = warning } end)
+    vim.keymap.set("n", "[g", function() vim.diagnostic.jump { count = -1, float = true, severity = warning } end)
+    vim.keymap.set("n", "]e", function() vim.diagnostic.jump { count = 1, float = true, severity = error } end)
+    vim.keymap.set("n", "[e", function() vim.diagnostic.jump { count = -1, float = true, severity = error } end)
 
     --[[
     Look into the following functions
@@ -117,4 +117,3 @@ vim.api.nvim_create_autocmd('LspAttach', {
     --]]
   end,
 })
-
