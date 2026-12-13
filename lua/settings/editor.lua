@@ -57,6 +57,11 @@ vim.opt.spell = true
 vim.opt.spelllang = 'en'
 vim.opt.spelloptions = 'camel'
 
+-- Split behaviour
+vim.opt.switchbuf = 'useopen,vsplit'
+vim.opt.splitright = true
+vim.opt.splitbelow = true
+
 -- Diverse
 vim.opt.nrformats='bin,hex,octal,blank,alpha'
 vim.g.python_recommended_style = 0
