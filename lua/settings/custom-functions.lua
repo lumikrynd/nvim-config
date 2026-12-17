@@ -5,6 +5,7 @@ local function search_normal()
   print("/" .. with_boundary)
 
 end
+vim.keymap.set("n", "<Plug>custom-search-normal", search_normal)
 
 local function search_visual()
   local p1 = vim.fn.getpos('.')
@@ -19,6 +20,25 @@ local function search_visual()
   vim.cmd('normal! ')
   print("/" .. full)
 end
-
-vim.keymap.set("n", "<Plug>custom-search-normal", search_normal)
 vim.keymap.set("v", "<Plug>custom-search-visual", search_visual)
+
+local function old_Q()
+  local reg = vim.fn.reg_recorded()
+  return reg == '' and '' or ('@' .. reg)
+end
+vim.keymap.set("n", "<Plug>old-q", old_Q, { expr = true })
+
+local function old_V_Q()
+  if vim.fn.mode() == 'V' then
+    return ':normal! @' .. vim.fn.reg_recorded() .. '<CR>'
+  end
+  return 'Q'
+end
+vim.keymap.set("x", "<Plug>old-v-q", old_V_Q, { silent = true, expr = true })
+
+local function remove_multicursor()
+  local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+  vim.cmd("mode")
+end
+vim.keymap.set("n", "<Plug>multicursor-remove", remove_multicursor)

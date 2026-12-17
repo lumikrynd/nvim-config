@@ -60,6 +60,15 @@ vim.keymap.set("n", "<leader>ft", "<Plug>telescope-help_tags")
 vim.keymap.set("", "<leader>s", "<Plug>flash")
 vim.keymap.set("o", "<leader>S", "<Plug>flash-remote")
 
+-- old Q
+vim.keymap.set("n", "Q", "<Plug>old-q")
+vim.keymap.set("x", "Q", "<Plug>old-q")
+
+-- multicursor
+-- vim.keymap.set({ "n", "x" }, "<C-q>", "Q")
+vim.keymap.set({ "n", "x" }, "<C-q>", "Q")
+vim.keymap.set("n", "<C-r>", "<Plug>multicursor-remove")
+
 -- lsp fun
 vim.keymap.set('n', 'L', vim.diagnostic.open_float, opts)
 
