@@ -67,7 +67,7 @@ vim.keymap.set("x", "Q", "<Plug>old-q")
 -- multicursor
 -- vim.keymap.set({ "n", "x" }, "<C-q>", "Q")
 vim.keymap.set({ "n", "x" }, "<C-q>", "Q")
-vim.keymap.set("n", "<C-r>", "<Plug>multicursor-remove")
+vim.keymap.set("n", "<C-t>", "<Plug>multicursor-remove")
 
 -- lsp fun
 vim.keymap.set('n', 'L', vim.diagnostic.open_float, opts)
